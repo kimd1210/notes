@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vue.js Markdown Viewer</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      margin-bottom: 1rem;
+    }
+    .preview {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>📝 Markdown Viewer with Vue.js</h1>
+    <textarea v-model="input" placeholder="여기에 마크다운을 입력하세요..."></textarea>
+    <div class="preview" v-html="compiledMarkdown"></div>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        input: '# Hello Vue + Markdown!\n\n이건 **Vue.js**와 _marked.js_를 사용한 마크다운 렌더링 예제입니다.'
+      },
+      computed: {
+        compiledMarkdown: function () {
+          return marked(this.input, { sanitize: true });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
