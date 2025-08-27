@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <title>Vue.js Markdown Viewer</title>
+  <!-- Vue.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- marked.js 최신 버전 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@latest/marked.min.js"></script>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -14,6 +16,8 @@
       width: 100%;
       height: 200px;
       margin-bottom: 1rem;
+      font-size: 1rem;
+      padding: 0.5rem;
     }
     .preview {
       border: 1px solid #ccc;
@@ -37,7 +41,8 @@
       },
       computed: {
         compiledMarkdown: function () {
-          return marked(this.input, { sanitize: true });
+          // 최신 marked.js 방식으로 마크다운을 HTML로 변환
+          return marked.parse(this.input);
         }
       }
     });
